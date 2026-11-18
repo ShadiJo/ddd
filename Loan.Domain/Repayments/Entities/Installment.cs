@@ -39,27 +39,25 @@ public class Installment
         Status = InstallmentStatus.Overdue;
     }
 
-    internal (Money Amount, bool PenaltyApplied, Money PenlatyAmount) GetAmountToBePaid(
-        PenaltyRules rules,
-        DateTimeOffset now
-    )
+    internal PaymentDue GetAmountToBePaid(PenaltyRules rules, DateTimeOffset now)
     {
         if (Status == InstallmentStatus.Paid)
-            return (new Money(0.0M), false, new Money(0.0M));
+            throw new DomainException("This installment is already paid.");
 
-        var baseAmount = InterestAmount.Amount + PrincipalAmount.Amount;
-        var valueToBePaid = baseAmount;
         var penaltyAmount = 0.0M;
-
-        var applyPenalty = Status == InstallmentStatus.Overdue;
-        if (applyPenalty)
+        if (Status == InstallmentStatus.Overdue)
         {
             var numberOfDays = DateOnly.FromDateTime(now.Date).DayNumber - DueDate.Date.DayNumber;
             penaltyAmount = numberOfDays * rules.DailyAmount.Amount;
-            valueToBePaid = baseAmount + penaltyAmount;
         }
 
-        return (new Money(valueToBePaid), applyPenalty, new Money(penaltyAmount));
+        var paymentDue = new PaymentDue(
+            new Money(PrincipalAmount.Amount),
+            new Money(InterestAmount.Amount),
+            new Money(penaltyAmount)
+        );
+
+        return paymentDue;
     }
 
     internal void MarkAsPaid()
@@ -68,5 +66,18 @@ public class Installment
             throw new DomainException("this installment is already paid");
 
         Status = InstallmentStatus.Paid;
+    }
+
+    internal PaymentDue GetPaymentDue(PenaltyRules rules, DateOnly today)
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+
+        if (Status == InstallmentStatus.Paid)
+            throw new DomainException("This installment is already paid.");
+
+        var daysLate = Math.Max(0, today.DayNumber - DueDate.Date.DayNumber);
+        var penalty = new Money(daysLate * rules.DailyAmount.Amount);
+
+        return new PaymentDue(PrincipalAmount, InterestAmount, penalty);
     }
 }

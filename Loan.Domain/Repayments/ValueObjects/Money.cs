@@ -1,5 +1,3 @@
-using Loan.Domain.LoanApplications.ValueObjects;
-
 namespace Loan.Domain.Repayments.ValueObjects;
 
 public sealed record Money

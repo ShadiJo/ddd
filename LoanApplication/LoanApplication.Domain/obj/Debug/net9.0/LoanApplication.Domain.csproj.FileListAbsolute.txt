@@ -1,0 +1,6 @@
+C:\Users\Ava\projects\ddd\LoanApplication\LoanApplication.Domain\obj\Debug\net9.0\LoanApplication.Domain.csproj.AssemblyReference.cache
+C:\Users\Ava\projects\ddd\LoanApplication\LoanApplication.Domain\obj\Debug\net9.0\LoanApplication.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ava\projects\ddd\LoanApplication\LoanApplication.Domain\obj\Debug\net9.0\LoanApplication.Domain.AssemblyInfoInputs.cache
+C:\Users\Ava\projects\ddd\LoanApplication\LoanApplication.Domain\obj\Debug\net9.0\LoanApplication.Domain.AssemblyInfo.cs
+C:\Users\Ava\projects\ddd\LoanApplication\LoanApplication.Domain\obj\Debug\net9.0\LoanApplication.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Ava\projects\ddd\LoanApplication\LoanApplication.Domain\obj\Debug\net9.0\LoanApplication.Domain.sourcelink.json

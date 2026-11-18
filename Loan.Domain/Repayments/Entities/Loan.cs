@@ -1,3 +1,4 @@
+using System.Data;
 using Loan.Domain.Repayments.Enums;
 using Loan.Domain.Repayments.Events;
 using Loan.Domain.Repayments.ValueObjects;
@@ -67,6 +68,88 @@ public class Loan : AggregateRoot<LoanId>
         return loan;
     }
 
+    public void MarkOverdueInstallments(DateTimeOffset now)
+    {
+        var overdueInstallments = _installments
+            .Where(p =>
+                p.DueDate.Date < DateOnly.FromDateTime(now.Date)
+                && p.Status == InstallmentStatus.Pending
+            )
+            .ToList();
+
+        foreach (var installment in overdueInstallments)
+        {
+            installment.MarkAsOverdue();
+            Raise(
+                new InstallmentBecameOverdue(
+                    BorrowerId,
+                    Id,
+                    installment.InstallmentId,
+                    installment.ScheduledAmount,
+                    installment.Sequence,
+                    installment.DueDate,
+                    now
+                )
+            );
+        }
+    }
+
+    private Installment? NextUnpaid() =>
+        _installments
+            .Where(i => i.Status != InstallmentStatus.Paid)
+            .OrderBy(i => i.Sequence.Value)
+            .FirstOrDefault();
+
+    private static DateOnly Today(DateTimeOffset now) => DateOnly.FromDateTime(now.Date);
+
+    public PaymentDue? GetPaymentDue(PenaltyRules rules, DateTimeOffset now)
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+        return NextUnpaid()?.GetPaymentDue(rules, Today(now));
+    }
+
+    public void PayInstallment(
+        PenaltyRules rules,
+        Money paidAmount,
+        PaymentMethod method,
+        DateTimeOffset now
+    )
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+        ArgumentNullException.ThrowIfNull(paidAmount);
+
+        var installment =
+            NextUnpaid() ?? throw new DomainException("There is no installment to be paid.");
+
+        var due = installment.GetPaymentDue(rules, Today(now));
+        if (paidAmount != due.Total)
+            throw new DomainException($"The amount due is {due.Total.Amount}.");
+
+        MarkOverdueInstallments(now); // events and state stay consistent
+        installment.MarkAsPaid(due, method, now);
+
+        if (due.HasPenalty)
+            Raise(new DelayPenaltyApplied(Id, BorrowerId, installment.Sequence, due.Penalty, now));
+
+        Raise(
+            new InstallmentPaid(
+                Id,
+                BorrowerId,
+                installment.Sequence,
+                installment.DueDate,
+                now,
+                due.Total,
+                method
+            )
+        );
+
+        if (_installments.All(i => i.Status == InstallmentStatus.Paid))
+        {
+            Status = LoanStatus.Settled;
+            Raise(new LoanSettled(Id, BorrowerId, now));
+        }
+    }
+
     private static List<Installment> ScheduleInstallments(
         Money grantAmount,
         InterestRate rate,
@@ -106,6 +189,81 @@ public class Loan : AggregateRoot<LoanId>
         return installments;
     }
 
-    static decimal Floor2(decimal x) => Math.Floor(x * 100m) / 100m;
+    private List<(Installment Installment, PaymentDue Due)> BuildSettlementPlan(
+        PenaltyRules rules,
+        DateOnly today
+    )
+    {
+        if (Status != LoanStatus.Active)
+            throw new DomainException("Only an active loan can be settled early.");
 
+        var plan = _installments
+            .Where(i => i.Status != InstallmentStatus.Paid)
+            .OrderBy(i => i.Sequence.Value)
+            .Select(i => (Installment: i, Due: i.GetSettlementDue(rules, today)))
+            .ToList();
+
+        if (plan.All(p => p.Installment.DueDate.Date <= today))
+            throw new DomainException(
+                "Early settlement is not possible: every unpaid installment is already due."
+            );
+
+        return plan;
+    }
+
+    public Money GetEarlySettlementPaymentAmount(PenaltyRules rules, DateTimeOffset now)
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+
+        var plan = BuildSettlementPlan(rules, Today(now));
+        return new Money(plan.Sum(p => p.Due.Total.Amount));
+    }
+
+    public void SettleEarly(
+        PenaltyRules rules,
+        PaymentMethod method,
+        Money paidAmount,
+        DateTimeOffset now
+    )
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+        ArgumentNullException.ThrowIfNull(paidAmount);
+
+        var today = Today(now);
+        var plan = BuildSettlementPlan(rules, today);
+
+        var payoff = new Money(plan.Sum(p => p.Due.Total.Amount));
+        if (paidAmount != payoff)
+            throw new DomainException($"The payoff amount is {payoff.Amount}.");
+
+        MarkOverdueInstallments(now);
+
+        foreach (var (installment, due) in plan)
+        {
+            installment.MarkAsPaid(due, method, now);
+
+            if (due.HasPenalty)
+                Raise(
+                    new DelayPenaltyApplied(Id, BorrowerId, installment.Sequence, due.Penalty, now)
+                );
+
+            if (installment.DueDate.Date <= today) // only installments that were due
+                Raise(
+                    new InstallmentPaid(
+                        Id,
+                        BorrowerId,
+                        installment.Sequence,
+                        installment.DueDate,
+                        now,
+                        due.Total,
+                        method
+                    )
+                );
+        }
+
+        Status = LoanStatus.SettledEarly;
+        Raise(new LoanSettledEarly(Id, BorrowerId, now));
+    }
+
+    private static decimal Floor2(decimal x) => Math.Floor(x * 100m) / 100m;
 }
