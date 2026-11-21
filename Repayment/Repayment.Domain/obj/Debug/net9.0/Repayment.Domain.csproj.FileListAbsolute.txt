@@ -1,0 +1,16 @@
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\bin\Debug\net9.0\Repayment.Domain.deps.json
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\bin\Debug\net9.0\Repayment.Domain.dll
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\bin\Debug\net9.0\Repayment.Domain.pdb
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\bin\Debug\net9.0\BuildingBlocks.Domain.dll
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\bin\Debug\net9.0\BuildingBlocks.Domain.pdb
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\obj\Debug\net9.0\Repayment.Domain.csproj.AssemblyReference.cache
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\obj\Debug\net9.0\Repayment.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\obj\Debug\net9.0\Repayment.Domain.AssemblyInfoInputs.cache
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\obj\Debug\net9.0\Repayment.Domain.AssemblyInfo.cs
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\obj\Debug\net9.0\Repayment.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\obj\Debug\net9.0\Repayment.Domain.sourcelink.json
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\obj\Debug\net9.0\Repaymen.49B39B63.Up2Date
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\obj\Debug\net9.0\Repayment.Domain.dll
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\obj\Debug\net9.0\refint\Repayment.Domain.dll
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\obj\Debug\net9.0\Repayment.Domain.pdb
+C:\Users\Ava\projects\ddd\Repayment\Repayment.Domain\obj\Debug\net9.0\ref\Repayment.Domain.dll

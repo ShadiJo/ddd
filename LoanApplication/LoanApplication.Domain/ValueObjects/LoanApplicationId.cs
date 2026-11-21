@@ -1,4 +1,4 @@
-namespace LoanApplication.Domain;
+namespace LoanApplication.Domain.ValueObjects;
 
 public readonly record struct LoanApplicationId(Guid Id)
 {

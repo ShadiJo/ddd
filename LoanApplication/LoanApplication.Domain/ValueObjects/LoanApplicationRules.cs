@@ -1,4 +1,4 @@
-namespace LoanApplication.Domain;
+namespace LoanApplication.Domain.ValueObjects;
 
 public sealed record LoanApplicationRules(
     Money MaxLoanAmount,

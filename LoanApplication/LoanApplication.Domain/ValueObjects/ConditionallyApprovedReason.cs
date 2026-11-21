@@ -1,4 +1,7 @@
-namespace LoanApplication.Domain;
+using BuildingBlocks.Domain;
+using LoanApplication.Domain.Enums;
+
+namespace LoanApplication.Domain.ValueObjects;
 
 public sealed record ConditionallyApprovedReason
 {

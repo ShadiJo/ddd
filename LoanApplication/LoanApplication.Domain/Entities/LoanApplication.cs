@@ -1,4 +1,10 @@
-﻿namespace LoanApplication.Domain;
+﻿
+using BuildingBlocks.Domain;
+using LoanApplication.Domain.Enums;
+using LoanApplication.Domain.Events;
+using LoanApplication.Domain.ValueObjects;
+
+namespace LoanApplication.Domain.Entities;
 
 public class LoanApplication : AggregateRoot<LoanApplicationId>
 {

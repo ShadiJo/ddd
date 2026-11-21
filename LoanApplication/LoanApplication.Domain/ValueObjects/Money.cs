@@ -1,4 +1,6 @@
-namespace LoanApplication.Domain;
+using BuildingBlocks.Domain;
+
+namespace LoanApplication.Domain.ValueObjects;
 
 public sealed record Money
 {

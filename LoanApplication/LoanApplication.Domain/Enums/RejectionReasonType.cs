@@ -1,4 +1,4 @@
-namespace LoanApplication.Domain;
+namespace LoanApplication.Domain.Enums;
 
 public enum RejectionReasonType : byte
 {

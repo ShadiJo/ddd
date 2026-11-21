@@ -1,0 +1,12 @@
+C:\Users\Ava\projects\ddd\BuildingBlocks\BuildingBlocks.Domain\bin\Debug\net9.0\BuildingBlocks.Domain.deps.json
+C:\Users\Ava\projects\ddd\BuildingBlocks\BuildingBlocks.Domain\bin\Debug\net9.0\BuildingBlocks.Domain.dll
+C:\Users\Ava\projects\ddd\BuildingBlocks\BuildingBlocks.Domain\bin\Debug\net9.0\BuildingBlocks.Domain.pdb
+C:\Users\Ava\projects\ddd\BuildingBlocks\BuildingBlocks.Domain\obj\Debug\net9.0\BuildingBlocks.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ava\projects\ddd\BuildingBlocks\BuildingBlocks.Domain\obj\Debug\net9.0\BuildingBlocks.Domain.AssemblyInfoInputs.cache
+C:\Users\Ava\projects\ddd\BuildingBlocks\BuildingBlocks.Domain\obj\Debug\net9.0\BuildingBlocks.Domain.AssemblyInfo.cs
+C:\Users\Ava\projects\ddd\BuildingBlocks\BuildingBlocks.Domain\obj\Debug\net9.0\BuildingBlocks.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Ava\projects\ddd\BuildingBlocks\BuildingBlocks.Domain\obj\Debug\net9.0\BuildingBlocks.Domain.sourcelink.json
+C:\Users\Ava\projects\ddd\BuildingBlocks\BuildingBlocks.Domain\obj\Debug\net9.0\BuildingBlocks.Domain.dll
+C:\Users\Ava\projects\ddd\BuildingBlocks\BuildingBlocks.Domain\obj\Debug\net9.0\refint\BuildingBlocks.Domain.dll
+C:\Users\Ava\projects\ddd\BuildingBlocks\BuildingBlocks.Domain\obj\Debug\net9.0\BuildingBlocks.Domain.pdb
+C:\Users\Ava\projects\ddd\BuildingBlocks\BuildingBlocks.Domain\obj\Debug\net9.0\ref\BuildingBlocks.Domain.dll

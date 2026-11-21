@@ -1,5 +1,0 @@
-C:\Users\Ava\projects\ddd\Loan.Domain\obj\Debug\net9.0\Loan.Domain.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Ava\projects\ddd\Loan.Domain\obj\Debug\net9.0\Loan.Domain.AssemblyInfoInputs.cache
-C:\Users\Ava\projects\ddd\Loan.Domain\obj\Debug\net9.0\Loan.Domain.AssemblyInfo.cs
-C:\Users\Ava\projects\ddd\Loan.Domain\obj\Debug\net9.0\Loan.Domain.csproj.CoreCompileInputs.cache
-C:\Users\Ava\projects\ddd\Loan.Domain\obj\Debug\net9.0\Loan.Domain.sourcelink.json

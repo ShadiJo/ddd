@@ -11,6 +11,9 @@ public class Installment
     public Money InterestAmount { get; private set; }
     public DueDate DueDate { get; private set; }
     public InstallmentStatus Status { get; private set; }
+    public Money? PenaltyAmount { get; private set; }
+    public DateTimeOffset? PaidAt { get; private set; }
+    public PaymentMethod? PaymentMethod { get; private set; }
 
     public Money ScheduledAmount => PrincipalAmount + InterestAmount;
 
@@ -60,12 +63,17 @@ public class Installment
         return paymentDue;
     }
 
-    internal void MarkAsPaid()
+    internal void MarkAsPaid(PaymentDue due, PaymentMethod method, DateTimeOffset now)
     {
-        if (Status == InstallmentStatus.Paid)
-            throw new DomainException("this installment is already paid");
+        ArgumentNullException.ThrowIfNull(due);
+
+        if (Status is not (InstallmentStatus.Pending or InstallmentStatus.Overdue))
+            throw new DomainException("Only unpaid installments can be paid.");
 
         Status = InstallmentStatus.Paid;
+        PenaltyAmount = due.Penalty;
+        PaidAt = now;
+        PaymentMethod = method;
     }
 
     internal PaymentDue GetPaymentDue(PenaltyRules rules, DateOnly today)
@@ -79,5 +87,13 @@ public class Installment
         var penalty = new Money(daysLate * rules.DailyAmount.Amount);
 
         return new PaymentDue(PrincipalAmount, InterestAmount, penalty);
+    }
+
+    internal PaymentDue GetSettlementDue(PenaltyRules rules, DateOnly today)
+    {
+        var due = GetPaymentDue(rules, today);
+
+        // Not yet due: the unelapsed period carries no interest.
+        return DueDate.Date > today ? due with { Interest = new Money(0) } : due;
     }
 }

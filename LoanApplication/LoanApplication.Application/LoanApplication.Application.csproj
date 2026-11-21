@@ -6,4 +6,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\BuildingBlocks.Application\BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="..\LoanApplication.Contracts\LoanApplication.Contracts.csproj" />
+    <ProjectReference Include="..\LoanApplication.Domain\LoanApplication.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

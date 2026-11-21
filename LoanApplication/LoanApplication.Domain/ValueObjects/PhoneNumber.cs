@@ -1,6 +1,7 @@
+using BuildingBlocks.Domain;
 using System.Text.RegularExpressions;
 
-namespace LoanApplication.Domain;
+namespace LoanApplication.Domain.ValueObjects;
 
 public sealed record PhoneNumber
 {
