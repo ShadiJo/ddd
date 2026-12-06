@@ -241,7 +241,7 @@ public class Loan : AggregateRoot<LoanId>
 
         foreach (var (installment, due) in plan)
         {
-           // installment.MarkAsPaid(due, method, now);
+           installment.MarkAsPaid(due, method, now);
 
             if (due.HasPenalty)
                 Raise(

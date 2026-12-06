@@ -40,9 +40,6 @@ public class LoanApplication : AggregateRoot<LoanApplicationId>
         if (requestedTerms.Amount.Value.IsGreaterThan(rules.MaxLoanAmount))
             throw new DomainException("Requested amount exceeds the maximum allowed loan amount.");
 
-        if (rules.AllowedPaymentPeriodsInMonths.Contains(requestedTerms.Period.Months))
-            throw new DomainException("Requested amount must be greater than zero.");
-
         // Invariants: payment period
         if (!rules.AllowedPaymentPeriodsInMonths.Contains(requestedTerms.Period.Months))
             throw new DomainException("Payment period is not one of the allowed values.");
