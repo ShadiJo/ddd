@@ -13,6 +13,9 @@ public class LoanApplicationConfiguration : IEntityTypeConfiguration<LoanApplica
     {
         builder.ToTable("LoanApplications");
 
+        // Domain events are in-memory only and are never stored.
+        builder.Ignore(x => x.DomainEvents);
+
         // Primary Key
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id)
@@ -141,10 +144,13 @@ public class LoanApplicationConfiguration : IEntityTypeConfiguration<LoanApplica
 
                 guarantor.Property(g => g.EmployeeId)
                     .HasConversion(
-                        id => id != null ? id.Value : (Guid?)null,
+                        id => id.HasValue ? id.Value.Value : (Guid?)null,
                         value => value.HasValue ? new EmployeeId(value.Value) : null)
                     .HasColumnName("EmployeeId");
             });
+
+        // Guarantors is exposed as a read-only list, so EF must fill the private _guarantors field.
+        builder.Navigation(x => x.Guarantors).UsePropertyAccessMode(PropertyAccessMode.Field);
 
         // Indexes for common queries
         builder.HasIndex(x => x.BorrowerId)
